@@ -1,22 +1,7 @@
-# Python
 __pycache__/
-*.py[cod]
-.pytest_cache/
 venv/
-.venv/
-
-# Environment / secrets — never commit these
+.pytest_cache/
 .env
-*.pem
-
-# Terraform (Phase 5)
 .terraform/
-*.tfstate
-*.tfstate.*
-*.tfvars
+*.tfstate*
 tfplan
-
-# Editors / OS
-.vscode/
-.idea/
-.DS_Store

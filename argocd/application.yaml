@@ -1,24 +1,18 @@
-# An ArgoCD Application = "keep THIS folder of THIS Git repo deployed HERE".
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
   name: devops-app
-  namespace: argocd                 # Applications live in ArgoCD's namespace
+  namespace: argocd
 spec:
   project: default
-
-  # SOURCE: where the desired state lives (Git is the source of truth)
   source:
     repoURL: https://github.com/ASHIKALIPULLIMOOTTIL/complete-devops-project.git
-    targetRevision: main            # branch to follow
-    path: k8s                       # folder with the Kubernetes YAML
-
-  # DESTINATION: where to deploy it
+    targetRevision: main
+    path: k8s
   destination:
-    server: https://kubernetes.default.svc   # the cluster ArgoCD runs in
+    server: https://kubernetes.default.svc
     namespace: default
-
   syncPolicy:
     automated:
-      prune: true      # delete resources that were removed from Git
-      selfHeal: true   # undo manual changes made with kubectl
+      prune: true
+      selfHeal: true

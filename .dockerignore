@@ -1,19 +1,7 @@
-# Keep the build context small and secrets out of the image
 .git
-.gitignore
-venv/
-.venv/
-__pycache__/
-*.pyc
-.pytest_cache/
-tests/
-requirements-dev.txt
-.env
-*.pem
-README.md
-Dockerfile
-.dockerignore
-.vscode/
-.github/
-k8s/
-terraform/
+.github
+venv
+tests
+k8s
+argocd
+terraform
