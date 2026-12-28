@@ -13,7 +13,7 @@ APP_VERSION = os.environ.get("APP_VERSION", "1.0.0")
 @app.route("/")
 def home():
     return jsonify(
-        message="Hello from the Complete DevOps Project!",
+        message="Hello from ASHIK the Complete DevOps Project!",
         version=APP_VERSION,
         # In Kubernetes this shows which pod answered the request.
         hostname=socket.gethostname(),
