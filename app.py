@@ -10,7 +10,7 @@ APP_VERSION = os.environ.get("APP_VERSION", "dev")
 @app.route("/")
 def home():
     return jsonify(
-        message="Hello from ASHIK the Complete DevOps Project!",
+        message="VERSION 2 - BROKEN",
         version=APP_VERSION,
         hostname=socket.gethostname(),
     )
