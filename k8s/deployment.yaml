@@ -1,0 +1,58 @@
+# A Deployment keeps N identical Pods running and handles updates.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-app
+  labels:
+    app: devops-app
+spec:
+  replicas: 3                       # how many Pods to run
+  selector:
+    matchLabels:
+      app: devops-app               # manage Pods that carry this label
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0             # never drop below 3 ready Pods during an update
+      maxSurge: 1                   # create at most 1 extra Pod at a time
+  template:                         # ---- the Pod blueprint ----
+    metadata:
+      labels:
+        app: devops-app
+    spec:
+      securityContext:
+        runAsNonRoot: true          # refuse to start a container as root
+        runAsUser: 1000             # appuser UID from the Dockerfile
+      containers:
+        - name: devops-app
+          # Fixed tag = the git commit CI built. Never use :latest here.
+          image: ashikali123/complete-devops-project:a4cc869
+          ports:
+            - containerPort: 5000
+          # On shutdown, wait 5s before stopping so the Service has time to
+          # stop sending traffic here. Prevents errors during rolling updates.
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", "5"]
+          resources:
+            requests:               # what the scheduler reserves for the Pod
+              cpu: 50m
+              memory: 64Mi
+            limits:                 # hard ceiling
+              cpu: 250m
+              memory: 256Mi
+          # Readiness: only send traffic to the Pod once /health answers.
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          # Liveness: restart the container if /health stops answering.
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 10

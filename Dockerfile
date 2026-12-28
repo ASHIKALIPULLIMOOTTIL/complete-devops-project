@@ -23,7 +23,8 @@ COPY app.py .
 
 # Run as a non-root user (security best practice; EKS-friendly).
 RUN useradd --create-home --uid 1000 appuser
-USER appuser
+# Numeric UID so Kubernetes can verify it is not root (runAsNonRoot).
+USER 1000
 
 # Documents the port the app listens on (does not publish it).
 EXPOSE 5000
