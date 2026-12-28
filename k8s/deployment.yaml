@@ -26,7 +26,7 @@ spec:
       containers:
         - name: devops-app
           # Fixed tag = the git commit CI built. Never use :latest here.
-          image: ashikali123/complete-devops-project:5864c23
+          image: ashikali123/complete-devops-project:5ff63d5
           ports:
             - containerPort: 5000
           # On shutdown, wait 5s before stopping so the Service has time to
