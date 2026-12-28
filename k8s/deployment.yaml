@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: devops-app
-          image: ashikali123/complete-devops-project:92ee876
+          image: ashikali123/complete-devops-project:c0b1aec
           ports:
             - containerPort: 5000
           readinessProbe:
